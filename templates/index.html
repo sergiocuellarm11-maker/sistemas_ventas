@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Ventas Pro</title>
+    <style>
+        :root {
+            --bg-main: #f4f6f9;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #4f46e5;      /* Morado moderno */
+            --secondary: #10b981;    /* Verde esmeralda */
+            --warning: #f59e0b;      /* Ámbar */
+            --danger: #ef4444;       
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .navbar-sistema {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .report-buttons {
+            display: flex;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 8px;
+            gap: 2px;
+        }
+
+        .btn-report {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .btn-report:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        hr {
+            width: 100%;
+            max-width: 1100px;
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 30px;
+        }
+
+        /* LAYOUT ASIMÉTRICO */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr; 
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin: 0 0 10px 0;
+        }
+
+        .card {
+            background-color: var(--surface);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* DISEÑO DE PESTAÑAS (TABS) INTERNAS */
+        .tabs-nav {
+            display: flex;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 4px 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            width: auto;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            border-radius: 0;
+        }
+
+        /* Control de visibilidad de los formularios */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        input {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-main);
+            background-color: #fff;
+            transition: all 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        input[readonly] {
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            border-style: dashed;
+        }
+
+        button, .btn-action {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: #4338ca; transform: translateY(-1px); }
+
+        .btn-secondary { background-color: var(--secondary); color: white; }
+        .btn-secondary:hover { background-color: #059669; transform: translateY(-1px); }
+
+        .btn-warning { background-color: var(--warning); color: white; }
+        .btn-warning:hover { background-color: #d97706; transform: translateY(-1px); }
+
+        /* FLASH MESSAGES MODERNOS */
+        .flash-messages {
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 20px;
+        }
+        .flash-message {
+            background-color: #ecfdf5;
+            color: #065f46;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #a7f3d0;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* TABLA */
+        .table-container {
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-align: left;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            color: #334155;
+        }
+
+        tr:hover { background-color: #f8fafc; }
+
+        .btn-delete { color: var(--danger); text-decoration: none; font-weight: 600; font-size: 13px; }
+        .btn-delete:hover { text-decoration: underline; }
+
+        .total-box {
+            background-color: #0f172a;
+            color: white;
+            padding: 18px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar-sistema">
+        <h1>Sistema de Ventas</h1>
+        <div class="report-buttons">
+            <a href="/reporte/txt" class="btn-report">TXT</a>
+            <a href="/reporte/csv" class="btn-report">CSV</a>
+            <a href="/reporte/json" class="btn-report">JSON</a>
+        </div>
+    </header>
+    
+    <hr>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message">🔔 {{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main-layout">
+        
+        <div class="column">
+            <h2>⚡ Caja y Operaciones</h2>
+            
+            <div class="card" style="border-left: 4px solid var(--secondary);">
+                <h3 style="margin-bottom: 20px;">💰 Procesar Venta Continua</h3>
+                <form action="/registrar_venta" method="POST" class="form-grid">
+                    <div class="input-group">
+                        <label>ID del Cliente</label>
+                        <input type="number" name="cliente_id" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label>ID del Producto</label>
+                        <input type="number" name="producto_id" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Cantidad</label>
+                        <input type="number" id="venta_cantidad" name="cantidad" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Precio Unitario</label>
+                        <input type="number" step="0.01" id="venta_precio" name="precio_unitario" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Total de la Transacción</label>
+                        <input type="number" step="0.01" id="venta_total" name="total" placeholder="Calculando..." readonly required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Fecha del Registro</label>
+                        <input type="date" name="fecha" required>
+                    </div>
+                    <button type="submit" class="btn-secondary full-width">Concluir Transacción</button>
+                </form>
+            </div>
+
+            <div class="total-box">
+                <span>📦 Valor Total del Inventario</span>
+                <span>${{ "%.2f"|format(gran_total) }}</span>
+            </div>
+        </div>
+
+        <div class="column">
+            <h2>🛠️ Gestión de Catálogos</h2>
+
+            <div class="card">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchTab('prod-reg', 'prod-act', this)">➕ Registrar</button>
+                    <button class="tab-btn" onclick="switchTab('prod-act', 'prod-reg', this)">🔄 Actualizar</button>
+                </div>
+
+                <div id="prod-reg" class="tab-content active">
+                    <form action="/agregar_producto" method="POST" class="form-grid">
+                        <div class="input-group full-width">
+                            <label>Nombre del Producto</label>
+                            <input type="text" name="nombre" placeholder="Ej. Computadora" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Precio</label>
+                            <input type="number" step="0.01" name="precio" placeholder="$0.00" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Stock Inicial</label>
+                            <input type="number" name="cantidad" placeholder="0" required>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">Guardar Producto</button>
+                    </form>
+                </div>
+
+                <div id="prod-act" class="tab-content">
+                    <form action="/actualizar_producto" method="POST" class="form-grid">
+                        <div class="input-group full-width">
+                            <label>Nombre del producto a buscar</label>
+                            <input type="text" name="nombre" placeholder="Nombre exacto" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nuevo Precio</label>
+                            <input type="number" step="0.01" name="precio" placeholder="$0.00" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nueva Cantidad</label>
+                            <input type="number" name="cantidad" placeholder="Cantidad total" required>
+                        </div>
+                        <button type="submit" class="btn-warning full-width">Actualizar Stock</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="switchTab('cli-reg', 'cli-act', this)">👤 Registrar</button>
+                    <button class="tab-btn" onclick="switchTab('cli-act', 'cli-reg', this)">🔄 Modificar</button>
+                </div>
+
+                <div id="cli-reg" class="tab-content active">
+                    <form action="/agregar_cliente" method="POST" class="form-grid">
+                        <div class="input-group full-width">
+                            <label>Nombre del Cliente</label>
+                            <input type="text" name="nombre_cliente" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Teléfono</label>
+                            <input type="text" name="telefono" placeholder="Número de contacto" required>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">Guardar Cliente</button>
+                    </form>
+                </div>
+
+                <div id="cli-act" class="tab-content">
+                    <form action="/actualizar_cliente" method="POST" class="form-grid">
+                        <div class="input-group full-width">
+                            <label>Nombre original a buscar</label>
+                            <input type="text" name="nombre_cliente" placeholder="Nombre actual" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nuevo Nombre</label>
+                            <input type="text" name="nuevo_nombre" placeholder="Nuevo nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nuevo Teléfono</label>
+                            <input type="text" name="nuevo_telefono" placeholder="Nuevo teléfono" required>
+                        </div>
+                        <button type="submit" class="btn-warning full-width">Modificar Datos</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td><strong>#{{ producto[0] }}</strong></td>
+                    <td>{{ producto[1] }}</td>
+                    <td>${{ "%.2f"|format(producto[2]) }}</td>
+                    <td>{{ producto[3] }} unidades</td>
+                    <td>${{ "%.2f"|format(producto[4]) }}</td>
+                    <td>
+                        <a href="/eliminar_producto/{{ producto[0] }}" class="btn-delete" onclick="return confirm('¿Eliminar producto?');">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Lógica de cálculo automático de ventas
+        const inputCantidad = document.getElementById('venta_cantidad');
+        const inputPrecio = document.getElementById('venta_precio');
+        const inputTotal = document.getElementById('venta_total');
+
+        function calcularTotal() {
+            const cantidad = parseFloat(inputCantidad.value) || 0;
+            const precio = parseFloat(inputPrecio.value) || 0;
+            inputTotal.value = (cantidad * precio).toFixed(2);
+        }
+
+        inputCantidad.addEventListener('input', calcularTotal);
+        inputPrecio.addEventListener('input', calcularTotal);
+
+        // LÓGICA DE PESTAÑAS (TABS)
+        function switchTab(showId, hideId, btnElement) {
+            // Ocultar y mostrar contenedores
+            document.getElementById(showId).classList.add('active');
+            document.getElementById(hideId).classList.remove('active');
+            
+            // Alternar clases activas en los botones de esa misma tarjeta
+            const parentNav = btnElement.parentElement;
+            parentNav.querySelector('.tab-btn.active').classList.remove('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
